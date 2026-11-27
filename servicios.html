@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<!--
+================================================================================
+DOCUMENTO HTML5 SEMÁNTICO - FIRMA PEDROZO ABOGADOS
+================================================================================
+@file        servicios.html
+@project     Sitio Web Corporativo - Pedrozo Abogados (pedrozoabogados.com)
+@author      Departamento de Ingeniería de Software
+@version     1.0.0
+@date        2026-11-27
+@standard    W3C HTML5 / WCAG 2.1 AA / IEEE Std 830-1998
+@description Detalle de servicios profesionales en Derecho Familiar, Derecho Laboral y Contratación Estatal.
+================================================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detalle de servicios profesionales en Derecho Familiar, Derecho Laboral y Contratación Estatal.">
+  <meta name="author" content="Diana Pedrozo Torres - Abogada | Pedrozo Abogados">
+  <meta name="keywords" content="Pedrozo Abogados, Diana Pedrozo Torres, Derecho Familiar, Derecho Laboral, Contratación Estatal, Abogada Colombia, pedrozoabogados.com">
+  <title>Servicios Jurídicos | Pedrozo Abogados</title>
+
+  <!-- Tipografías institucionales Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos corporativa -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo-pedrozo.svg">
+</head>
+<body>
+  <!-- Enlace de accesibilidad rápida al contenido principal -->
+  <a href="#contenido-principal" class="enlace-salto">Saltar al contenido principal</a>
+
+  <!-- Barra superior de contacto directo -->
+  <div class="barra-superior" role="region" aria-label="Información de contacto rápido">
+    <div class="contenedor barra-superior-contenido">
+      <div class="barra-superior-datos">
+        <span><strong>Diana Pedrozo Torres</strong> — Abogada</span>
+        <a href="tel:+573238356659" aria-label="Llamar al teléfono 323 835 6659">Tel: +57 323 835 6659</a>
+        <a href="mailto:contacto@pedrozoabogados.com">contacto@pedrozoabogados.com</a>
+      </div>
+      <div>
+        <span>Dominio Oficial: <strong>pedrozoabogados.com</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encabezado principal y barra de navegación -->
+  <header class="encabezado-principal">
+    <div class="contenedor navegacion-contenedor">
+      <a href="index.html" class="marca-logo" aria-label="Ir a la página de inicio de Pedrozo Abogados">
+        <img src="assets/img/logo-pedrozo.svg" alt="Logotipo de Pedrozo Abogados">
+      </a>
+
+      <button type="button" id="btnMenuMovil" class="boton-menu-movil" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="menuNavegacion">
+        ☰
+      </button>
+
+      <nav aria-label="Navegación principal del sitio">
+        <ul id="menuNavegacion" class="menu-navegacion">
+          <li><a href="index.html" class="enlace-nav">Inicio</a></li>
+          <li><a href="conocenos.html" class="enlace-nav">Conócenos</a></li>
+          <li><a href="servicios.html" class="enlace-nav activo" aria-current="page">Servicios</a></li>
+          <li><a href="contacto.html" class="enlace-nav">Contacto</a></li>
+          <li>
+            <a href="#" data-whatsapp-link class="boton boton-primario" style="padding: 0.6rem 1.2rem; font-size: 0.88rem;">
+              Asesoría WhatsApp
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido principal de la vista -->
+  <main id="contenido-principal">
+    <!-- Cabecera Interna -->
+    <section class="cabecera-pagina">
+      <div class="contenedor">
+        <p class="migas-pan">Inicio / Servicios</p>
+        <h1>Servicios Jurídicos Especializados</h1>
+        <p style="max-width: 720px; margin: 0 auto; color: #DCE2EA;">
+          Portafolio detallado de asesoría preventiva, conciliación extrajudicial y representación litigiosa liderado por la Dra. Diana Pedrozo Torres.
+        </p>
+      </div>
+    </section>
+
+    <!-- Sección Detallada de Servicios -->
+    <section class="seccion seccion-marfil" aria-label="Catálogo detallado de servicios jurídicos">
+      <div class="contenedor">
+
+        <!-- 1. DERECHO FAMILIAR -->
+        <article id="derecho-familiar" class="bloque-especialidad-detallada">
+          <div class="especialidad-cabecera">
+            <div>
+              <span class="etiqueta-superior">Especialidad 01</span>
+              <h2>Derecho Familiar y Sucesoral</h2>
+            </div>
+            <span class="insignia-normativa">Código Civil &amp; Ley 1564 de 2012 (CGP)</span>
+          </div>
+          <p style="margin-bottom: 1.75rem; color: var(--color-gris-suave);">
+            Atendemos los asuntos jurídicos del núcleo familiar con enfoque conciliador y reserva absoluta, salvaguardando el interés superior de los menores y la equidad patrimonial de las partes.
+          </p>
+          <ul class="lista-actuaciones">
+            <li><strong>Divorcio y Cesación de Efectos Civiles:</strong> Trámite de mutuo acuerdo ante notaría o contencioso ante jueces de familia.</li>
+            <li><strong>Unión Marital de Hecho:</strong> Declaración, disolución y liquidación de la sociedad patrimonial entre compañeros permanentes.</li>
+            <li><strong>Custodia, Cuidado Personal y Visitas:</strong> Fijación, regulación y modificación del régimen de visitas y patria potestad.</li>
+            <li><strong>Procesos de Alimentos:</strong> Demandas de fijación, aumento, disminución y exoneración de cuota alimentaria, así como procesos ejecutivos.</li>
+            <li><strong>Sucesiones y Partición de Bienes:</strong> Trámites sucesorales testados e intestados por vía notarial o judicial.</li>
+            <li><strong>Capitulaciones y Liquidación Conyugal:</strong> Asesoría patrimonial previa al matrimonio y partición equitativa de activos y pasivos.</li>
+          </ul>
+          <div style="margin-top: 2rem;">
+            <a href="#" data-whatsapp-link data-whatsapp-msg="Cordial saludo Dra. Diana Pedrozo Torres. Requiero información detallada sobre servicios de Derecho Familiar." class="boton boton-secundario">
+              Consultar caso de Derecho Familiar
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. DERECHO LABORAL -->
+        <article id="derecho-laboral" class="bloque-especialidad-detallada">
+          <div class="especialidad-cabecera">
+            <div>
+              <span class="etiqueta-superior">Especialidad 02</span>
+              <h2>Derecho Laboral y Seguridad Social</h2>
+            </div>
+            <span class="insignia-normativa">Código Sustantivo del Trabajo &amp; CPTSS</span>
+          </div>
+          <p style="margin-bottom: 1.75rem; color: var(--color-gris-suave);">
+            Brindamos blindaje jurídico preventivo a empleadores y representación judicial firme a trabajadores para garantizar el cumplimiento estricto de las normas laborales y pensionales.
+          </p>
+          <ul class="lista-actuaciones">
+            <li><strong>Contratación y Auditoría Laboral:</strong> Redacción y revisión de contratos individuales de trabajo, reglamentos internos y políticas disciplinarias.</li>
+            <li><strong>Liquidación de Prestaciones Sociales:</strong> Cálculo y reclamación de cesantías, intereses, primas, vacaciones e indemnizaciones moratorias.</li>
+            <li><strong>Despidos y Estabilidad Laboral Reforzada:</strong> Defensa en casos de despido sin justa causa, fuero de maternidad, salud o prepensionados.</li>
+            <li><strong>Procesos Disciplinarios Empresariales:</strong> Acompañamiento legal en diligencias de descargos con respeto al debido proceso.</li>
+            <li><strong>Contrato Realidad:</strong> Reclamación judicial ante encubrimiento de relaciones laborales mediante prestación de servicios.</li>
+            <li><strong>Seguridad Social y Pensiones:</strong> Asesoría en afiliaciones, incapacidades, calificación de pérdida de capacidad laboral y trámites pensionales.</li>
+          </ul>
+          <div style="margin-top: 2rem;">
+            <a href="#" data-whatsapp-link data-whatsapp-msg="Cordial saludo Dra. Diana Pedrozo Torres. Requiero asesoría en Derecho Laboral." class="boton boton-secundario">
+              Consultar caso de Derecho Laboral
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. CONTRATACIÓN ESTATAL -->
+        <article id="contratacion-estatal" class="bloque-especialidad-detallada">
+          <div class="especialidad-cabecera">
+            <div>
+              <span class="etiqueta-superior">Especialidad 03</span>
+              <h2>Contratación Estatal y Derecho Administrativo</h2>
+            </div>
+            <span class="insignia-normativa">Ley 80 de 1993, Ley 1150 de 2007 &amp; Decreto 1082</span>
+          </div>
+          <p style="margin-bottom: 1.75rem; color: var(--color-gris-suave);">
+            Acompañamos integralmente a proponentes, consorcios, uniones temporales y entidades públicas durante las etapas precontractual, contractual y poscontractual.
+          </p>
+          <ul class="lista-actuaciones">
+            <li><strong>Estructuración y Revisión de Ofertas:</strong> Análisis jurídico de pliegos de condiciones, requisitos habilitantes y subsanabilidad en SECOP II.</li>
+            <li><strong>Modalidades de Selección:</strong> Licitación pública, selección abreviada, concurso de méritos, mínima cuantía y contratación directa.</li>
+            <li><strong>Observaciones y Audiencias Públicas:</strong> Redacción técnica de observaciones a informes de evaluación y representación en audiencias de adjudicación.</li>
+            <li><strong>Ejecución y Modificaciones Contractuales:</strong> Trámite de adiciones, prórrogas, suspensiones, cesiones y restablecimiento del equilibrio económico.</li>
+            <li><strong>Defensa en Procesos Sancionatorios:</strong> Representación bajo el artículo 86 de la Ley 1474 de 2011 frente a multas, cláusula penal o caducidad.</li>
+            <li><strong>Liquidación Bilateral o Unilateral:</strong> Cierre jurídico y financiero de contratos estatales y reclamaciones administrativas.</li>
+          </ul>
+          <div style="margin-top: 2rem;">
+            <a href="#" data-whatsapp-link data-whatsapp-msg="Cordial saludo Dra. Diana Pedrozo Torres. Requiero consultoría en Contratación Estatal." class="boton boton-secundario">
+              Consultar caso de Contratación Estatal
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página corporativo -->
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-cuadricula">
+        <div>
+          <img src="assets/img/logo-pedrozo-light.svg" alt="Logotipo Pedrozo Abogados" style="height: 64px; margin-bottom: 1.25rem;">
+          <p style="font-size: 0.94rem; line-height: 1.7; max-width: 380px;">
+            Firma jurídica especializada liderada por la <strong>Dra. Diana Pedrozo Torres, Abogada</strong>. Soluciones legales estratégicas en Derecho Familiar, Derecho Laboral y Contratación Estatal.
+          </p>
+        </div>
+
+        <div>
+          <h3>Navegación</h3>
+          <ul class="pie-enlaces">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="conocenos.html">Conócenos</a></li>
+            <li><a href="servicios.html">Servicios Jurídicos</a></li>
+            <li><a href="contacto.html">Contacto y Consultas</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Contacto Corporativo</h3>
+          <ul class="pie-enlaces" style="font-size: 0.92rem;">
+            <li><strong>Directora:</strong> Diana Pedrozo Torres — ABOGADA</li>
+            <li><strong>Teléfono / WhatsApp:</strong> <a href="tel:+573238356659">323 835 6659</a></li>
+            <li><strong>Correo Atención:</strong> <a href="mailto:contacto@pedrozoabogados.com">contacto@pedrozoabogados.com</a></li>
+            <li><strong>Correo Dirección:</strong> <a href="mailto:diana.pedrozo@pedrozoabogados.com">diana.pedrozo@pedrozoabogados.com</a></li>
+            <li><strong>Sitio Web:</strong> pedrozoabogados.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie-inferior">
+        <p>&copy; <span id="anioActual">2026</span> Pedrozo Abogados (pedrozoabogados.com). Todos los derechos reservados.</p>
+        <p>Diana Pedrozo Torres — Abogada | Rigor Jurídico, Ética y Excelencia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp conectado directamente al teléfono 3238356659 -->
+  <a href="#" data-whatsapp-link class="boton-whatsapp-flotante" aria-label="Contactar por WhatsApp al 323 835 6659">
+    <span class="tooltip-whatsapp">Escríbenos al 323 835 6659</span>
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29.01l6.786-1.78a12.74 12.74 0 0 0 6.118 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.43h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-4.026 1.056 1.074-3.926-.252-.402a10.603 10.603 0 0 1-1.628-5.646c0-5.864 4.772-10.636 10.638-10.636 2.84 0 5.51 1.108 7.518 3.116a10.568 10.568 0 0 1 3.114 7.524c0 5.864-4.772 10.626-10.632 10.626zm5.834-7.966c-.32-.16-1.892-.934-2.186-1.04-.294-.108-.508-.16-.722.16-.214.32-.828 1.04-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.654.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.108-.214.054-.4-.026-.56-.08-.16-.722-1.738-.988-2.38-.26-.624-.524-.54-.722-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.122 1.096-1.122 2.674s1.148 3.102 1.308 3.316c.16.214 2.26 3.45 5.474 4.838.764.33 1.36.528 1.826.676.768.244 1.466.21 2.018.128.616-.092 1.892-.774 2.158-1.522.268-.748.268-1.388.188-1.522-.08-.134-.294-.214-.614-.374z"/>
+    </svg>
+  </a>
+
+  <!-- Script principal de interactividad -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,840 @@
+/**
+ * ============================================================================
+ * HOJA DE ESTILOS PRINCIPAL (CSS3) - FIRMA PEDROZO ABOGADOS
+ * ============================================================================
+ * @file        styles.css
+ * @project     Sitio Web Corporativo - Pedrozo Abogados (pedrozoabogados.com)
+ * @author      Departamento de Ingeniería de Software
+ * @version     1.0.0
+ * @date        2026-11-27
+ * @standard    IEEE Std 1016-2009 (Diseño de Software) & W3C CSS3
+ * @description Define el sistema de diseño visual, variables de paleta de color
+ *              corporativa, tipografía, arquitectura de cuadrícula (Grid/Flex),
+ *              componentes reutilizables, accesibilidad (WCAG 2.1 AA) y
+ *              adaptabilidad multidispositivo (Responsive Web Design).
+ * ============================================================================
+ */
+
+/* --------------------------------------------------------------------------
+ * 1. VARIABLES GLOBALES Y TOKENS DE DISEÑO (PALETA CORPORATIVA SUMINISTRADA)
+ * -------------------------------------------------------------------------- */
+:root {
+  /* Paleta cromática oficial extraída de la guía de marca */
+  --color-azul-medianoche: #0F1E36;   /* Primario: autoridad, solidez jurídica */
+  --color-azul-oscuro:     #091324;   /* Variante profunda para contrastes */
+  --color-oro-bronce:      #B89758;   /* Acento: prestigio, distinción */
+  --color-oro-hover:       #9E7F43;   /* Estado interactivo hover del acento */
+  --color-gris-pizarra:    #2D3436;   /* Texto principal y elementos neutros */
+  --color-gris-suave:      #5A656B;   /* Texto secundario y subtítulos */
+  --color-blanco-marfil:   #F8F9FA;   /* Fondo principal limpio y legible */
+  --color-blanco-puro:     #FFFFFF;   /* Superficies de tarjetas y contenedores */
+  --color-borde-sutil:     #E2E6EA;   /* Líneas divisorias de bajo contraste */
+  --color-whatsapp:        #25D366;   /* Color institucional de WhatsApp */
+  --color-whatsapp-hover:  #1EBE5D;   /* Estado hover del botón WhatsApp */
+
+  /* Tipografía institucional */
+  --fuente-titulos: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --fuente-cuerpo:  'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Espaciado modular y dimensiones estructurales */
+  --ancho-maximo:      1200px;
+  --radio-borde:       8px;
+  --radio-tarjeta:     12px;
+  --sombra-suave:      0 6px 24px rgba(15, 30, 54, 0.06);
+  --sombra-elevada:    0 14px 34px rgba(15, 30, 54, 0.12);
+  --transicion-base:   all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* --------------------------------------------------------------------------
+ * 2. REINICIO DE ESTILOS (RESET) Y REGLAS BASE DE ACCESIBILIDAD
+ * -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--color-blanco-marfil);
+  color: var(--color-gris-pizarra);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transicion-base);
+}
+
+ul {
+  list-style: none;
+}
+
+/* Enlace de salto para accesibilidad mediante teclado (WCAG 2.4.1) */
+.enlace-salto {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background-color: var(--color-oro-bronce);
+  color: var(--color-azul-medianoche);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radio-borde);
+  z-index: 9999;
+}
+
+.enlace-salto:focus {
+  top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. CONTENEDORES Y SISTEMA DE REJILLA (LAYOUT)
+ * -------------------------------------------------------------------------- */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.seccion {
+  padding: 5rem 0;
+}
+
+.seccion-clara {
+  background-color: var(--color-blanco-puro);
+}
+
+.seccion-marfil {
+  background-color: var(--color-blanco-marfil);
+}
+
+.seccion-oscura {
+  background-color: var(--color-azul-medianoche);
+  color: var(--color-blanco-marfil);
+}
+
+/* Encabezados estandarizados de sección */
+.encabezado-seccion {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 3.5rem auto;
+}
+
+.etiqueta-superior {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-oro-bronce);
+  margin-bottom: 0.75rem;
+}
+
+.titulo-seccion {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  color: var(--color-azul-medianoche);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.seccion-oscura .titulo-seccion {
+  color: var(--color-blanco-marfil);
+}
+
+.linea-dorada {
+  width: 68px;
+  height: 3px;
+  background-color: var(--color-oro-bronce);
+  margin: 1rem auto 1.25rem auto;
+  border-radius: 2px;
+}
+
+.descripcion-seccion {
+  color: var(--color-gris-suave);
+  font-size: 1.05rem;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. BARRA SUPERIOR DE INFORMACIÓN Y NAVEGACIÓN PRINCIPAL (HEADER)
+ * -------------------------------------------------------------------------- */
+.barra-superior {
+  background-color: var(--color-azul-medianoche);
+  color: var(--color-blanco-marfil);
+  font-size: 0.85rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(184, 151, 88, 0.25);
+}
+
+.barra-superior-contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.barra-superior-datos {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.barra-superior-datos a:hover {
+  color: var(--color-oro-bronce);
+}
+
+.encabezado-principal {
+  background-color: var(--color-blanco-puro);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 16px rgba(15, 30, 54, 0.07);
+}
+
+.navegacion-contenedor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 88px;
+}
+
+.marca-logo img {
+  height: 60px;
+  width: auto;
+}
+
+.menu-navegacion {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.enlace-nav {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-azul-medianoche);
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+.enlace-nav::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2.5px;
+  background-color: var(--color-oro-bronce);
+  transition: var(--transicion-base);
+}
+
+.enlace-nav:hover::after,
+.enlace-nav.activo::after {
+  width: 100%;
+}
+
+.enlace-nav.activo {
+  color: var(--color-oro-bronce);
+}
+
+.boton-menu-movil {
+  display: none;
+  background: none;
+  border: 1.5px solid var(--color-azul-medianoche);
+  color: var(--color-azul-medianoche);
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radio-borde);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+ * 5. BOTONES CORPORATIVOS (CTA)
+ * -------------------------------------------------------------------------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.85rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radio-borde);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: var(--transicion-base);
+}
+
+.boton-primario {
+  background-color: var(--color-oro-bronce);
+  color: var(--color-azul-medianoche);
+}
+
+.boton-primario:hover {
+  background-color: var(--color-oro-hover);
+  color: var(--color-blanco-puro);
+  transform: translateY(-2px);
+}
+
+.boton-secundario {
+  background-color: var(--color-azul-medianoche);
+  color: var(--color-blanco-marfil);
+}
+
+.boton-secundario:hover {
+  background-color: var(--color-oro-bronce);
+  color: var(--color-azul-medianoche);
+  transform: translateY(-2px);
+}
+
+.boton-contorno-claro {
+  border-color: var(--color-blanco-marfil);
+  color: var(--color-blanco-marfil);
+  background-color: transparent;
+}
+
+.boton-contorno-claro:hover {
+  background-color: var(--color-blanco-marfil);
+  color: var(--color-azul-medianoche);
+}
+
+/* --------------------------------------------------------------------------
+ * 6. SECCIÓN HERO (PORTADA DE INICIO) Y CABECERAS INTERNAS
+ * -------------------------------------------------------------------------- */
+.hero-inicio {
+  background: linear-gradient(135deg, rgba(15, 30, 54, 0.96) 0%, rgba(15, 30, 54, 0.88) 100%);
+  color: var(--color-blanco-marfil);
+  padding: 6rem 0;
+  position: relative;
+  border-bottom: 4px solid var(--color-oro-bronce);
+}
+
+.hero-cuadricula {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-titulo {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2.25rem, 4.2vw, 3.4rem);
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  color: var(--color-blanco-marfil);
+}
+
+.hero-titulo span {
+  color: var(--color-oro-bronce);
+}
+
+.hero-subtitulo {
+  font-size: 1.12rem;
+  color: #DCE2EA;
+  margin-bottom: 2rem;
+  max-width: 620px;
+}
+
+.hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.tarjeta-directora-hero {
+  background-color: rgba(248, 249, 250, 0.06);
+  border: 1px solid rgba(184, 151, 88, 0.45);
+  border-radius: var(--radio-tarjeta);
+  padding: 2.25rem;
+  backdrop-filter: blur(6px);
+}
+
+.tarjeta-directora-hero h2 {
+  font-family: var(--fuente-titulos);
+  color: var(--color-oro-bronce);
+  font-size: 1.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.tarjeta-directora-hero .cargo {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-blanco-marfil);
+  margin-bottom: 1.25rem;
+  display: block;
+}
+
+.cabecera-pagina {
+  background-color: var(--color-azul-medianoche);
+  color: var(--color-blanco-marfil);
+  padding: 4rem 0;
+  text-align: center;
+  border-bottom: 4px solid var(--color-oro-bronce);
+}
+
+.cabecera-pagina h1 {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  margin-bottom: 0.75rem;
+}
+
+.migas-pan {
+  font-size: 0.9rem;
+  color: var(--color-oro-bronce);
+}
+
+/* --------------------------------------------------------------------------
+ * 7. TARJETAS DE ÁREAS DE PRÁCTICA Y VALORES
+ * -------------------------------------------------------------------------- */
+.cuadricula-tres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.tarjeta-servicio {
+  background-color: var(--color-blanco-puro);
+  border: 1px solid var(--color-borde-sutil);
+  border-top: 4px solid var(--color-azul-medianoche);
+  border-radius: var(--radio-tarjeta);
+  padding: 2.25rem;
+  box-shadow: var(--sombra-suave);
+  transition: var(--transicion-base);
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta-servicio:hover {
+  transform: translateY(-6px);
+  border-top-color: var(--color-oro-bronce);
+  box-shadow: var(--sombra-elevada);
+}
+
+.icono-area {
+  width: 54px;
+  height: 54px;
+  background-color: rgba(15, 30, 54, 0.06);
+  color: var(--color-azul-medianoche);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(184, 151, 88, 0.35);
+}
+
+.tarjeta-servicio h3 {
+  font-family: var(--fuente-titulos);
+  font-size: 1.4rem;
+  color: var(--color-azul-medianoche);
+  margin-bottom: 0.85rem;
+}
+
+.tarjeta-servicio p {
+  color: var(--color-gris-suave);
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.enlace-detalle {
+  font-weight: 700;
+  color: var(--color-azul-medianoche);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.enlace-detalle:hover {
+  color: var(--color-oro-bronce);
+}
+
+/* --------------------------------------------------------------------------
+ * 8. SECCIÓN CONÓCENOS (HISTORIA, LÍNEA DE TIEMPO Y PERFIL DIRECTORA)
+ * -------------------------------------------------------------------------- */
+.cuadricula-historia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.bloque-cita-fundadora {
+  background-color: var(--color-azul-medianoche);
+  color: var(--color-blanco-marfil);
+  padding: 2.75rem;
+  border-radius: var(--radio-tarjeta);
+  border-left: 5px solid var(--color-oro-bronce);
+  box-shadow: var(--sombra-elevada);
+}
+
+.bloque-cita-fundadora blockquote {
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.linea-tiempo {
+  margin-top: 2rem;
+  border-left: 3px solid var(--color-oro-bronce);
+  padding-left: 1.75rem;
+}
+
+.hito-tiempo {
+  position: relative;
+  margin-bottom: 1.75rem;
+}
+
+.hito-tiempo::before {
+  content: '';
+  position: absolute;
+  left: -2.28rem;
+  top: 0.35rem;
+  width: 14px;
+  height: 14px;
+  background-color: var(--color-azul-medianoche);
+  border: 3px solid var(--color-oro-bronce);
+  border-radius: 50%;
+}
+
+.hito-tiempo h4 {
+  color: var(--color-azul-medianoche);
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+ * 9. SECCIÓN SERVICIOS DETALLADOS (DESGLOSE POR ESPECIALIDAD)
+ * -------------------------------------------------------------------------- */
+.bloque-especialidad-detallada {
+  background-color: var(--color-blanco-puro);
+  border: 1px solid var(--color-borde-sutil);
+  border-radius: var(--radio-tarjeta);
+  padding: 3rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.especialidad-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 2px solid var(--color-blanco-marfil);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.especialidad-cabecera h2 {
+  font-family: var(--fuente-titulos);
+  font-size: 1.85rem;
+  color: var(--color-azul-medianoche);
+}
+
+.insignia-normativa {
+  background-color: rgba(184, 151, 88, 0.16);
+  color: var(--color-azul-medianoche);
+  border: 1px solid var(--color-oro-bronce);
+  padding: 0.4rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.lista-actuaciones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem 2.5rem;
+}
+
+.lista-actuaciones li {
+  position: relative;
+  padding-left: 1.65rem;
+  color: var(--color-gris-pizarra);
+}
+
+.lista-actuaciones li::before {
+  content: '▪';
+  position: absolute;
+  left: 0;
+  color: var(--color-oro-bronce);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+/* --------------------------------------------------------------------------
+ * 10. SECCIÓN CONTACTO Y FORMULARIO CON VALIDACIÓN
+ * -------------------------------------------------------------------------- */
+.cuadricula-contacto {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 3rem;
+}
+
+.tarjeta-datos-contacto {
+  background-color: var(--color-azul-medianoche);
+  color: var(--color-blanco-marfil);
+  padding: 2.75rem;
+  border-radius: var(--radio-tarjeta);
+  border-top: 5px solid var(--color-oro-bronce);
+}
+
+.dato-item {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(248, 249, 250, 0.12);
+}
+
+.dato-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.dato-etiqueta {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-oro-bronce);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.formulario-juridico {
+  background-color: var(--color-blanco-puro);
+  padding: 2.75rem;
+  border-radius: var(--radio-tarjeta);
+  border: 1px solid var(--color-borde-sutil);
+  box-shadow: var(--sombra-suave);
+}
+
+.grupo-campo {
+  margin-bottom: 1.35rem;
+}
+
+.grupo-campo label {
+  display: block;
+  font-weight: 600;
+  color: var(--color-azul-medianoche);
+  margin-bottom: 0.45rem;
+  font-size: 0.92rem;
+}
+
+.control-formulario {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--color-borde-sutil);
+  border-radius: var(--radio-borde);
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.95rem;
+  color: var(--color-gris-pizarra);
+  background-color: var(--color-blanco-marfil);
+  transition: var(--transicion-base);
+}
+
+.control-formulario:focus {
+  outline: none;
+  border-color: var(--color-oro-bronce);
+  background-color: var(--color-blanco-puro);
+  box-shadow: 0 0 0 3px rgba(184, 151, 88, 0.18);
+}
+
+.mensaje-error {
+  display: none;
+  color: #B02A37;
+  font-size: 0.82rem;
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
+.grupo-campo.invalido .control-formulario {
+  border-color: #B02A37;
+}
+
+.grupo-campo.invalido .mensaje-error {
+  display: block;
+}
+
+.alerta-envio {
+  display: none;
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radio-borde);
+  background-color: rgba(15, 30, 54, 0.08);
+  border-left: 4px solid var(--color-oro-bronce);
+  color: var(--color-azul-medianoche);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+ * 11. PIE DE PÁGINA CORPORATIVO (FOOTER) Y BOTÓN FLOTANTE DE WHATSAPP
+ * -------------------------------------------------------------------------- */
+.pie-pagina {
+  background-color: var(--color-azul-oscuro);
+  color: #CFD8E3;
+  padding: 4rem 0 1.5rem 0;
+  border-top: 4px solid var(--color-oro-bronce);
+}
+
+.pie-cuadricula {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 1.1fr;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.pie-pagina h3 {
+  font-family: var(--fuente-titulos);
+  color: var(--color-oro-bronce);
+  font-size: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.pie-enlaces li {
+  margin-bottom: 0.65rem;
+}
+
+.pie-enlaces a:hover {
+  color: var(--color-oro-bronce);
+  padding-left: 4px;
+}
+
+.pie-inferior {
+  border-top: 1px solid rgba(248, 249, 250, 0.1);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #9AA7B8;
+}
+
+/* Botón Flotante de WhatsApp conectado al número 3238356659 (+57 323 835 6659) */
+.boton-whatsapp-flotante {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  background-color: var(--color-whatsapp);
+  color: var(--color-blanco-puro);
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42);
+  z-index: 1500;
+  transition: var(--transicion-base);
+}
+
+.boton-whatsapp-flotante:hover {
+  background-color: var(--color-whatsapp-hover);
+  transform: scale(1.08);
+}
+
+.boton-whatsapp-flotante svg {
+  width: 34px;
+  height: 34px;
+  fill: currentColor;
+}
+
+.tooltip-whatsapp {
+  position: absolute;
+  right: 74px;
+  background-color: var(--color-azul-medianoche);
+  color: var(--color-blanco-marfil);
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radio-borde);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--color-oro-bronce);
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transicion-base);
+}
+
+.boton-whatsapp-flotante:hover .tooltip-whatsapp {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+ * 12. DISEÑO ADAPTATIVO (RESPONSIVE WEB DESIGN - MEDIA QUERIES)
+ * -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+  .hero-cuadricula,
+  .cuadricula-historia,
+  .cuadricula-contacto,
+  .pie-cuadricula {
+    grid-template-columns: 1fr;
+  }
+
+  .cuadricula-tres {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .boton-menu-movil {
+    display: block;
+  }
+
+  .menu-navegacion {
+    display: none;
+    position: absolute;
+    top: 88px;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-blanco-puro);
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1rem;
+    border-top: 1px solid var(--color-borde-sutil);
+    box-shadow: var(--sombra-elevada);
+  }
+
+  .menu-navegacion.abierto {
+    display: flex;
+  }
+
+  .cuadricula-tres,
+  .lista-actuaciones {
+    grid-template-columns: 1fr;
+  }
+
+  .bloque-especialidad-detallada {
+    padding: 1.75rem;
+  }
+}
